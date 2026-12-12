@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شهادة تقدير ورسالة شكر | د. هشام أشرف</title>
+    
+    <!-- الخطوط العربية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        window.tailwind = window.tailwind || {};
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldDark: {
+                            950: '#041410',
+                            900: '#07241D',
+                            800: '#0D382E',
+                            700: '#145243'
+                        },
+                        bronze: {
+                            100: '#FBF3EB',
+                            200: '#F2DEC8',
+                            300: '#E2BA91',
+                            400: '#C88D55',
+                            500: '#A86F38',
+                            600: '#825224'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                        ruqaa: ['Aref Ruqaa', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- مكتبات المؤثرات الصوتية والاحتفال -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #07241D;
+            overflow-x: hidden;
+        }
+
+        /* خلفية دفتر أستاذ هندسي ناعم */
+        .ledger-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(200, 141, 85, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(200, 141, 85, 0.08) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        /* ورق الشهادة */
+        .certificate-sheet {
+            background: linear-gradient(160deg, #FFFFFF 0%, #FCF8F3 55%, #F6EDE2 100%);
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(200, 141, 85, 0.45);
+            position: relative;
+        }
+
+        /* إطار هندسي مزدوج */
+        .bronze-frame {
+            border: 3px solid #A86F38;
+            box-shadow: inset 0 0 0 4px #FFFFFF, inset 0 0 0 6px #145243;
+        }
+
+        /* ختم التميز المحاسبي */
+        .bronze-seal {
+            background: conic-gradient(from 45deg, #E2BA91, #C88D55, #825224, #C88D55, #E2BA91);
+            box-shadow: 0 10px 25px rgba(130, 82, 36, 0.4), inset 0 2px 5px rgba(255, 255, 255, 0.65);
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+        .pulse-glow {
+            animation: pulseGlow 3.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="text-slate-800 ledger-pattern min-h-screen flex flex-col selection:bg-bronze-300 selection:text-emeraldDark-950">
+
+    <!-- ==================== 1. بوابة اللغز المحاسبي ==================== -->
+    <div id="riddle-overlay" class="fixed inset-0 z-50 bg-emeraldDark-950/95 backdrop-blur-md flex items-center justify-center p-4 transition-all duration-700">
+        <div class="max-w-xl w-full bg-gradient-to-br from-emeraldDark-900 to-emeraldDark-950 border-2 border-bronze-400/50 rounded-3xl p-6 sm:p-10 text-center shadow-2xl relative overflow-hidden">
+            
+            <!-- شريط علوي زخرفي -->
+            <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-emeraldDark-700 via-bronze-400 to-emeraldDark-700"></div>
+
+            <!-- أيقونة المحاسبة والميزانية -->
+            <div class="w-20 h-20 mx-auto mb-5 rounded-2xl rotate-3 bronze-seal flex items-center justify-center pulse-glow">
+                <svg class="w-11 h-11 text-emeraldDark-950 -rotate-3" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                </svg>
+            </div>
+
+            <span class="inline-block px-4 py-1 rounded-full bg-bronze-400/15 border border-bronze-400/35 text-bronze-300 text-xs sm:text-sm font-semibold mb-3">
+                ميثاق التكريم الأكاديمي • بوابة المحاسبة
+            </span>
+
+            <h1 class="font-amiri text-2xl sm:text-3xl font-bold text-white mb-4">
+                لغز التوازن قبل كشف الوثيقة
+            </h1>
+
+            <p class="font-amiri text-lg sm:text-xl text-bronze-100/95 leading-relaxed mb-6 bg-emeraldDark-800/70 p-4 sm:p-5 rounded-2xl border border-bronze-400/25">
+                "أجمعُ الأصولَ في جانبٍ والخصومَ وحقوقَ الملكيةِ في جانبٍ آخر، ولا يهدأُ لي بالٌ حتى يتساوى الطرفان بدقةِ الحساب.. فما أنا؟"
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                <button onclick="checkRiddle(false, this)" class="p-3.5 rounded-xl bg-emeraldDark-800 hover:bg-emeraldDark-700 border border-bronze-400/30 text-white font-semibold transition-all duration-200 active:scale-95">
+                    📒 دفتر اليومية
+                </button>
+                <button onclick="checkRiddle(true, this)" class="p-3.5 rounded-xl bg-emeraldDark-800 hover:bg-bronze-500/25 border border-bronze-400/60 text-bronze-200 font-bold transition-all duration-200 active:scale-95">
+                    📊 الميزانية العمومية
+                </button>
+                <button onclick="checkRiddle(false, this)" class="p-3.5 rounded-xl bg-emeraldDark-800 hover:bg-emeraldDark-700 border border-bronze-400/30 text-white font-semibold transition-all duration-200 active:scale-95">
+                    🧾 فاتورة المبيعات
+                </button>
+            </div>
+
+            <p id="riddle-feedback" class="h-6 text-sm font-semibold text-bronze-300 transition-opacity duration-300"></p>
+
+            <button onclick="openCertificateDirectly()" class="mt-3 text-xs text-slate-400 hover:text-bronze-300 underline transition">
+                تخطي اللغز وفتح الشهادة مباشرة
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== 2. المحتوى الرئيسي ==================== -->
+    <main id="main-content" class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-10 space-y-8 sm:space-y-12 transition-opacity duration-700">
+        
+        <!-- بطاقة شهادة التقدير الرسمية -->
+        <section id="certificate-card" class="certificate-sheet rounded-2xl sm:rounded-3xl p-3 sm:p-6 md:p-8 mx-auto w-full">
+            <div class="bronze-frame rounded-xl sm:rounded-2xl p-5 sm:p-8 md:p-12 relative overflow-hidden">
+                
+                <!-- أشرطة جانبية زمردية -->
+                <div class="absolute inset-y-0 right-0 w-2 sm:w-3 bg-gradient-to-b from-emeraldDark-800 via-bronze-500 to-emeraldDark-800"></div>
+                <div class="absolute inset-y-0 left-0 w-2 sm:w-3 bg-gradient-to-b from-emeraldDark-800 via-bronze-500 to-emeraldDark-800"></div>
+
+                <!-- زوايا هندسية ماسية -->
+                <div class="w-4 h-4 rotate-45 bg-bronze-500 absolute top-4 right-5"></div>
+                <div class="w-4 h-4 rotate-45 bg-bronze-500 absolute top-4 left-5"></div>
+                <div class="w-4 h-4 rotate-45 bg-bronze-500 absolute bottom-4 right-5"></div>
+                <div class="w-4 h-4 rotate-45 bg-bronze-500 absolute bottom-4 left-5"></div>
+
+                <!-- علامة مائية محاسبية في الخلفية -->
+                <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.04]">
+                    <svg class="w-80 h-80 text-emeraldDark-900" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                    </svg>
+                </div>
+
+                <!-- ترويسة المعهد -->
+                <div class="text-center mb-6 sm:mb-8 relative z-10">
+                    <div class="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-emeraldDark-900 text-bronze-300 border-2 border-bronze-400 shadow-md mb-3">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
+                        </svg>
+                    </div>
+                    <h2 id="field-institute" class="text-emeraldDark-900 font-bold text-base sm:text-xl md:text-2xl">
+                        المعهد العالي للحاسبات ونظم المعلومات الإدارية
+                    </h2>
+                </div>
+
+                <!-- عنوان الشهادة داخل شريط زخرفي -->
+                <div class="text-center my-5 sm:my-7 relative z-10">
+                    <div class="inline-block px-6 sm:px-10 py-2 rounded-full bg-emeraldDark-900/5 border border-bronze-400/50">
+                        <h1 class="font-ruqaa text-3xl sm:text-5xl md:text-6xl text-emeraldDark-900">
+                            شهادة شكر وتقدير
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- نص الإهداء واسم الدكتور -->
+                <div class="text-center space-y-4 sm:space-y-5 my-6 sm:my-8 relative z-10 max-w-3xl mx-auto">
+                    <p class="font-amiri text-lg sm:text-2xl text-slate-700">
+                        يتشرف طلاب المعهد بتقديم أسمى آيات الشكر والعرفان إلى سعادة
+                    </p>
+
+                    <div class="py-2.5 px-6 inline-block rounded-xl bg-bronze-100/80 border-y-2 border-bronze-400">
+                        <h3 id="field-doctor" class="font-amiri font-bold text-2xl sm:text-4xl md:text-5xl text-emeraldDark-900 select-none">
+                            الأستاذ الدكتور / هشام أشرف
+                        </h3>
+                    </div>
+
+                    <p id="field-subject" class="text-emeraldDark-700 font-bold text-sm sm:text-lg">
+                        أستاذ مادة المحاسبة
+                    </p>
+
+                    <p id="field-body" class="font-amiri text-lg sm:text-2xl text-slate-800 leading-loose sm:leading-loose pt-2">
+                        تقديراً لجهودكم العلمية المخلصة، وعطائكم الأكاديمي المتميز في تدريس مادة المحاسبة، وما لمسناه منكم من دقةٍ في الشرح، وحرصٍ دائم على تبسيط القواعد المحاسبية وبناء الفكر المالي السليم لدى طلابكم، سائلين المولى عز وجل أن يديم عليكم موفور الصحة والعافية ومزيداً من التقدم والرفعة.
+                    </p>
+                </div>
+
+                <!-- التذييل: التاريخ، الختم، التوقيع -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 items-center gap-6 pt-6 sm:pt-8 mt-6 border-t-2 border-bronze-400/35 relative z-10 text-center">
+                    <div class="space-y-1.5 order-3 sm:order-1">
+                        <p class="text-xs text-slate-500 font-semibold">تاريخ الإصدار</p>
+                        <p id="field-date" class="font-amiri font-bold text-base sm:text-lg text-emeraldDark-900">
+                            العام الجامعي 2026 / 2027 م
+                        </p>
+                    </div>
+
+                    <!-- الختم الثماني المميز -->
+                    <div class="flex justify-center order-1 sm:order-2">
+                        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl rotate-45 bronze-seal p-1.5 flex items-center justify-center">
+                            <div class="w-full h-full rounded-xl border-2 border-emeraldDark-950/60 flex flex-col items-center justify-center text-emeraldDark-950 p-1 -rotate-45">
+                                <span class="text-[10px] font-extrabold">دقة وعطاء</span>
+                                <span class="font-ruqaa text-base sm:text-lg font-bold leading-tight my-0.5">ميزان الفكر</span>
+                                <span class="text-[9px] font-bold">مادة المحاسبة</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5 order-2 sm:order-3">
+                        <p class="text-xs text-slate-500 font-semibold">مُقدَّمة بكل فخر واعتزاز من</p>
+                        <p id="field-sender" class="font-ruqaa text-xl sm:text-2xl text-emeraldDark-900 leading-relaxed">
+                            م / أحمد هشام عمر<br>م / عبدالله ناصر محمد
+                        </p>
+                        <div class="w-32 h-[2px] bg-emeraldDark-700/50 mx-auto"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- رسالة الشكر والامتنان -->
+        <section id="thank-you-section" class="bg-emeraldDark-900/95 border border-bronze-400/35 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+            <div class="max-w-3xl mx-auto text-center space-y-5">
+                <span class="inline-block px-4 py-1 rounded-full bg-bronze-400/15 text-bronze-300 text-xs sm:text-sm font-semibold border border-bronze-400/35">
+                    رسالة وفاء وعرفان
+                </span>
+                <h3 class="font-amiri text-2xl sm:text-4xl font-bold text-white">
+                    كلمة شكر من القلب إلى أستاذنا القدير
+                </h3>
+                <div class="w-24 h-1 bg-gradient-to-r from-transparent via-bronze-400 to-transparent mx-auto"></div>
+                <p id="field-letter" class="font-amiri text-lg sm:text-2xl text-bronze-100/95 leading-loose">
+                    أستاذنا الفاضل، لم تكن محاضراتكم في مادة المحاسبة مجرد أرقامٍ وقيودٍ دفترية، بل كانت دروساً في الدقة والأمانة والتخطيط السليم. تعلمنا منكم كيف تُقرأ لغة المال والأعمال بوضوحٍ ومنطق، وكيف يكون الاتزان أساس النجاح في العلم والحياة. جزاكم الله عنا خير الجزاء، وبارك في علمكم وعمركم.
+                </p>
+            </div>
+        </section>
+
+        <!-- بطاقة روائع ومبادئ المحاسبة -->
+        <section id="accounting-wisdom-section" class="bg-gradient-to-r from-emeraldDark-900 via-emeraldDark-800 to-emeraldDark-900 border border-bronze-400/35 rounded-2xl p-6 sm:p-8 text-center shadow-xl">
+            <div class="flex items-center justify-center gap-2 text-bronze-400 text-sm font-bold mb-3">
+                <span>📊</span>
+                <span>من روائع القواعد والمبادئ المحاسبية</span>
+            </div>
+            <blockquote id="acc-quote-text" class="font-amiri text-xl sm:text-3xl text-white font-bold my-3 transition-all duration-300">
+                "المحاسبةُ هي لغةُ الأعمال، وبوضوحِ الأرقامِ تُبنى القراراتُ الرشيدة."
+            </blockquote>
+            <p id="acc-quote-sub" class="text-bronze-300/85 text-xs sm:text-sm mb-5">
+                حكمة في الفكر المحاسبي
+            </p>
+            <button onclick="nextAccQuote()" class="px-5 py-2 rounded-xl bg-bronze-400/15 hover:bg-bronze-400/25 border border-bronze-400/45 text-bronze-200 text-xs sm:text-sm font-semibold transition">
+                عرض قاعدة محاسبية أخرى ↻
+            </button>
+        </section>
+
+        <!-- ==================== 3. زر حفظ الشهادة في أسفل الصفحة ==================== -->
+        <div class="pt-2 pb-4 flex justify-center">
+            <button onclick="downloadCertificateImage()" class="bg-gradient-to-r from-bronze-500 to-bronze-400 hover:from-bronze-400 hover:to-bronze-300 text-emeraldDark-950 rounded-2xl px-7 py-3.5 text-sm sm:text-base font-bold transition flex items-center gap-2 shadow-xl active:scale-95 cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span>حفظ الشهادة صورة</span>
+            </button>
+        </div>
+    </main>
+
+    <footer class="text-center py-6 text-bronze-200/50 text-xs border-t border-bronze-400/15">
+        تم التصميم بكل تقدير واحترام لأساتذة المعهد العالي للحاسبات ونظم المعلومات الإدارية
+    </footer>
+
+    <!-- إشعار عائم -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 bg-emeraldDark-900 text-bronze-200 border border-bronze-400 px-5 py-3 rounded-2xl shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300 text-sm font-semibold">
+    </div>
+
+    <script>
+        const accountingQuotes = [
+            { text: '"المحاسبةُ هي لغةُ الأعمال، وبوضوحِ الأرقامِ تُبنى القراراتُ الرشيدة."', sub: 'حكمة في الفكر المحاسبي' },
+            { text: '"لكلِّ عمليةٍ ماليةٍ طرفان: مدينٌ ودائن، وبالاتزانِ تستقيمُ الحسابات."', sub: 'قاعدة القيد المزدوج' },
+            { text: '"الأصولُ تساوي الخصومَ مضافاً إليها حقوقُ الملكية؛ معادلةُ التوازنِ الأبدية."', sub: 'المعادلة المحاسبية الأساسية' },
+            { text: '"الشفافيةُ والإفصاحُ العادلُ هما روحُ القوائمِ الماليةِ الموثوقة."', sub: 'مبادئ المراجعة والحوكمة' },
+            { text: '"الحيطةُ والحذرُ في التقديرِ يحميانِ المؤسسةَ من مخاطرِ المستقبل."', sub: 'مبدأ التحفظ المحاسبي' }
+        ];
+
+        let currentQuoteIndex = 0;
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-box');
+            if (!toast) return;
+            toast.innerText = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        async function playRoyalChime() {
+            if (typeof Tone === 'undefined') return;
+            try {
+                await Tone.start();
+                const synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: 'triangle' },
+                    envelope: { attack: 0.04, decay: 0.35, sustain: 0.2, release: 1.4 }
+                }).toDestination();
+                synth.volume.value = -8;
+                const now = Tone.now();
+                synth.triggerAttackRelease('D5', '8n', now);
+                synth.triggerAttackRelease('F#5', '8n', now + 0.15);
+                synth.triggerAttackRelease('A5', '8n', now + 0.30);
+                synth.triggerAttackRelease('D6', '2n', now + 0.45);
+            } catch (e) {
+                console.warn('Audio skipped:', e);
+            }
+        }
+
+        function checkRiddle(isCorrect, btn) {
+            const feedback = document.getElementById('riddle-feedback');
+            if (isCorrect) {
+                btn.classList.remove('bg-emeraldDark-800');
+                btn.classList.add('bg-bronze-500', 'text-emeraldDark-950', 'scale-105');
+                if (feedback) feedback.innerText = '✨ ميزانية متوازنة! الإجابة صحيحة.. جارٍ فتح الوثيقة';
+                playRoyalChime();
+                setTimeout(() => {
+                    openCertificateDirectly();
+                }, 900);
+            } else {
+                btn.classList.add('border-red-500', 'text-red-300');
+                if (feedback) feedback.innerText = '📊 حاول مرة أخرى.. فكّر في القائمة التي تتساوى فيها الأصول والخصوم!';
+            }
+        }
+
+        function openCertificateDirectly() {
+            const overlay = document.getElementById('riddle-overlay');
+            if (overlay) {
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                }, 700);
+            }
+
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 75,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#C88D55', '#F2DEC8', '#FFFFFF', '#145243']
+                });
+            }
+        }
+
+        function nextAccQuote() {
+            currentQuoteIndex = (currentQuoteIndex + 1) % accountingQuotes.length;
+            const q = accountingQuotes[currentQuoteIndex];
+            document.getElementById('acc-quote-text').innerText = q.text;
+            document.getElementById('acc-quote-sub').innerText = q.sub;
+        }
+
+        // دالة حفظ الشهادة كصورة عالية الجودة تقرأ النصوص مباشرة من الصفحة
+        async function downloadCertificateImage() {
+            showToast('⏳ جاري تجهيز وحفظ الشهادة بدقة عالية...');
+
+            try {
+                if (document.fonts && document.fonts.ready) {
+                    await document.fonts.ready;
+                }
+
+                const getTxt = (id) => (document.getElementById(id)?.innerText || '').trim();
+                const institute = getTxt('field-institute');
+                const doctor = getTxt('field-doctor');
+                const subject = getTxt('field-subject');
+                const bodyText = getTxt('field-body');
+                const dateText = getTxt('field-date');
+                const senderLines = (document.getElementById('field-sender')?.innerText || '')
+                    .split('\n')
+                    .map(s => s.trim())
+                    .filter(Boolean);
+
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                const W = 1600;
+                const H = 1130;
+                canvas.width = W;
+                canvas.height = H;
+
+                // خلفية الورق الملكي
+                const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+                bgGrad.addColorStop(0, '#FFFFFF');
+                bgGrad.addColorStop(0.5, '#FCF8F3');
+                bgGrad.addColorStop(1, '#F6EDE2');
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, W, H);
+
+                // الإطار المزدوج البرونزي والزمردي
+                ctx.strokeStyle = '#A86F38';
+                ctx.lineWidth = 10;
+                ctx.strokeRect(36, 36, W - 72, H - 72);
+
+                ctx.strokeStyle = '#145243';
+                ctx.lineWidth = 4;
+                ctx.strokeRect(54, 54, W - 108, H - 108);
+
+                // زخارف الزوايا
+                const drawCorner = (x, y, dx, dy) => {
+                    ctx.fillStyle = '#A86F38';
+                    ctx.fillRect(x, y, dx * 65, dy * 8);
+                    ctx.fillRect(x, y, dx * 8, dy * 65);
+                };
+                drawCorner(54, 54, 1, 1);
+                drawCorner(W - 54, 54, -1, 1);
+                drawCorner(54, H - 54, 1, -1);
+                drawCorner(W - 54, H - 54, -1, -1);
+
+                ctx.textAlign = 'center';
+                ctx.direction = 'rtl';
+
+                // ترويسة المعهد
+                ctx.fillStyle = '#07241D';
+                ctx.font = 'bold 34px Cairo, sans-serif';
+                ctx.fillText(institute, W / 2, 150);
+
+                // عنوان الشهادة
+                ctx.fillStyle = '#07241D';
+                ctx.font = 'bold 80px "Aref Ruqaa", Amiri, serif';
+                ctx.fillText('شهادة شكر وتقدير', W / 2, 275);
+
+                // خط فاصل
+                ctx.strokeStyle = '#C88D55';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(W / 2 - 220, 315);
+                ctx.lineTo(W / 2 + 220, 315);
+                ctx.stroke();
+
+                // الإهداء واسم الدكتور
+                ctx.fillStyle = '#334155';
+                ctx.font = '32px Amiri, serif';
+                ctx.fillText('يتشرف طلاب المعهد بتقديم أسمى آيات الشكر والعرفان إلى سعادة', W / 2, 390);
+
+                ctx.fillStyle = '#07241D';
+                ctx.font = 'bold 56px Amiri, serif';
+                ctx.fillText(doctor, W / 2, 475);
+
+                ctx.strokeStyle = '#C88D55';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(W / 2 - 330, 500);
+                ctx.lineTo(W / 2 + 330, 500);
+                ctx.stroke();
+
+                ctx.fillStyle = '#145243';
+                ctx.font = 'bold 28px Cairo, sans-serif';
+                ctx.fillText(subject, W / 2, 550);
+
+                // نص الشهادة مع التفاف السطور تلقائياً
+                ctx.fillStyle = '#1E293B';
+                ctx.font = '31px Amiri, serif';
+                const words = bodyText.split(' ');
+                let line = '';
+                let y = 620;
+                const maxWidth = 1240;
+                const lineHeight = 48;
+
+                for (let n = 0; n < words.length; n++) {
+                    const testLine = line + words[n] + ' ';
+                    if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+                        ctx.fillText(line.trim(), W / 2, y);
+                        line = words[n] + ' ';
+                        y += lineHeight;
+                    } else {
+                        line = testLine;
+                    }
+                }
+                ctx.fillText(line.trim(), W / 2, y);
+
+                // التذييل والختم
+                const footerY = 935;
+
+                // الختم في المنتصف
+                const sealGrad = ctx.createRadialGradient(W / 2 - 20, footerY - 20, 10, W / 2, footerY, 72);
+                sealGrad.addColorStop(0, '#F2DEC8');
+                sealGrad.addColorStop(0.55, '#C88D55');
+                sealGrad.addColorStop(1, '#825224');
+
+                ctx.beginPath();
+                ctx.arc(W / 2, footerY, 72, 0, Math.PI * 2);
+                ctx.fillStyle = sealGrad;
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.arc(W / 2, footerY, 62, 0, Math.PI * 2);
+                ctx.strokeStyle = '#041410';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 4]);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                ctx.fillStyle = '#041410';
+                ctx.font = 'bold 16px Cairo, sans-serif';
+                ctx.fillText('دقة وعطاء', W / 2, footerY - 20);
+                ctx.font = 'bold 26px "Aref Ruqaa", serif';
+                ctx.fillText('ميزان الفكر', W / 2, footerY + 10);
+                ctx.font = 'bold 14px Cairo, sans-serif';
+                ctx.fillText('مادة المحاسبة', W / 2, footerY + 34);
+
+                // اليمين: تاريخ الإصدار
+                ctx.fillStyle = '#64748B';
+                ctx.font = 'bold 18px Cairo, sans-serif';
+                ctx.fillText('تاريخ الإصدار', W - 290, footerY - 22);
+                ctx.fillStyle = '#07241D';
+                ctx.font = 'bold 26px Amiri, serif';
+                ctx.fillText(dateText, W - 290, footerY + 15);
+
+                // اليسار: التوقيع
+                ctx.fillStyle = '#64748B';
+                ctx.font = 'bold 18px Cairo, sans-serif';
+                ctx.fillText('مُقدَّمة بكل فخر واعتزاز من', 290, footerY - 30);
+                ctx.fillStyle = '#07241D';
+                ctx.font = 'bold 30px "Aref Ruqaa", serif';
+                senderLines.forEach((sLine, idx) => {
+                    ctx.fillText(sLine, 290, footerY + 8 + (idx * 38));
+                });
+
+                // تصدير الصورة
+                const dataUrl = canvas.toDataURL('image/png');
+                const fileName = 'شهادة-تقدير-د-هشام-أشرف.png';
+
+                const link = document.createElement('a');
+                link.download = fileName;
+                link.href = dataUrl;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                showImagePreviewModal(dataUrl, fileName);
+                showToast('✅ تم تجهيز صورة الشهادة بنجاح!');
+            } catch (err) {
+                console.error(err);
+                showToast('⚠️ حدث خطأ أثناء تجهيز الصورة، جاري فتح الطباعة...');
+                window.print();
+            }
+        }
+
+        // نافذة معاينة الصورة لضمان الحفظ على الموبايل والمتصفحات المقيدة
+        function showImagePreviewModal(dataUrl, fileName) {
+            let modal = document.getElementById('image-preview-modal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'image-preview-modal';
+                modal.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(4,20,16,0.92);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;';
+                modal.innerHTML = `
+                    <div style="background:#07241D;border:2px solid #C88D55;border-radius:24px;max-width:750px;width:100%;padding:20px;text-align:center;color:#FFF;font-family:Cairo,sans-serif;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(200,141,85,0.3);padding-bottom:12px;margin-bottom:12px;">
+                            <h4 style="color:#F2DEC8;font-weight:bold;margin:0;">صورة الشهادة جاهزة للحفظ</h4>
+                            <button onclick="document.getElementById('image-preview-modal').remove()" style="background:none;border:none;color:#C88D55;font-size:26px;cursor:pointer;line-height:1;">&times;</button>
+                        </div>
+                        <p style="font-size:13px;color:#F2DEC8;margin-bottom:12px;">إذا لم يبدأ التحميل تلقائياً، اضغط مطولاً على الصورة واختر <b>"حفظ الصورة"</b></p>
+                        <div style="max-height:58vh;overflow:auto;border-radius:12px;background:#FFF;padding:6px;margin-bottom:16px;">
+                            <img id="preview-cert-img" src="" alt="الشهادة" style="width:100%;height:auto;border-radius:8px;display:block;" />
+                        </div>
+                        <div style="display:flex;justify-content:center;gap:12px;">
+                            <a id="manual-download-link" href="" download="" style="padding:10px 24px;border-radius:12px;background:#C88D55;color:#041410;font-weight:bold;text-decoration:none;font-size:14px;">
+                                تحميل الصورة الآن ⬇
+                            </a>
+                            <button onclick="document.getElementById('image-preview-modal').remove()" style="padding:10px 20px;border-radius:12px;background:#0D382E;color:#FFF;border:1px solid #C88D55;cursor:pointer;font-size:14px;">
+                                إغلاق
+                            </button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            }
+            document.getElementById('preview-cert-img').src = dataUrl;
+            const dlLink = document.getElementById('manual-download-link');
+            dlLink.href = dataUrl;
+            dlLink.download = fileName;
+        }
+    </script>
+</body>
+</html>
